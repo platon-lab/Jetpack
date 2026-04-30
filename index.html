@@ -149,23 +149,24 @@
     <div id="start-screen" class="overlay">
         <h1>Smartik Jetpack</h1>
         <div class="char-grid">
-            <div class="char-card" onclick="startGame('Tito.png')">
+            <!-- Додано ontouchstart для мобільних пристроїв -->
+            <div class="char-card" onclick="startGame('Tito.png')" ontouchstart="startGame('Tito.png')">
                 <img src="Tito.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/8B4513/fff?text=Tito'">
                 <div>Tito</div>
             </div>
-            <div class="char-card" onclick="startGame('Smartik.png')">
+            <div class="char-card" onclick="startGame('Smartik.png')" ontouchstart="startGame('Smartik.png')">
                 <img src="Smartik.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/FFD700/000?text=Smartik'">
                 <div>Smartik</div>
             </div>
-            <div class="char-card" onclick="startGame('Junior.png')">
+            <div class="char-card" onclick="startGame('Junior.png')" ontouchstart="startGame('Junior.png')">
                 <img src="Junior.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/808080/fff?text=Junior'">
                 <div>Junior</div>
             </div>
-            <div class="char-card" onclick="startGame('Fil.png')">
+            <div class="char-card" onclick="startGame('Fil.png')" ontouchstart="startGame('Fil.png')">
                 <img src="Fil.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/222/fff?text=Fil'">
                 <div>Fil</div>
             </div>
-            <div class="char-card" onclick="startGame('Milka.png')">
+            <div class="char-card" onclick="startGame('Milka.png')" ontouchstart="startGame('Milka.png')">
                 <img src="Milka.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/eee/000?text=Milka'">
                 <div>Milka</div>
             </div>
@@ -175,7 +176,7 @@
     <div id="death-screen" class="overlay hidden">
         <h1 style="background: linear-gradient(to bottom, #ff4d4d, #990000); -webkit-background-clip: text;">MISSION FAILED</h1>
         <div id="final-score" style="font-size: 40px; margin: 10px 0; font-weight: 900; color: #fff;">0 m</div>
-        <button class="btn" onclick="resetGame()">TRY AGAIN</button>
+        <button class="btn" onclick="resetGame()" ontouchstart="resetGame()">TRY AGAIN</button>
     </div>
 
     <canvas id="gameCanvas"></canvas>
@@ -199,12 +200,12 @@
     let shake = 0;
     const playerImg = new Image();
     
-    // ПАРАМЕТРИ ПОЛЬОТУ (ЗРОБЛЕНО ПОВІЛЬНІШЕ)[cite: 1]
+    // ПАРАМЕТРИ ПОЛЬОТУ[cite: 1]
     let player = {
         x: 100, y: 0, w: 70, h: 70,
         vy: 0, 
-        gravity: 0.35,      // Зменшена гравітація для плавності
-        thrust: -0.65,      // Зменшена сила підйому для повільного польоту
+        gravity: 0.35,
+        thrust: -0.65,
         isPressing: false, 
         shield: 0, 
         boost: 0,
@@ -223,14 +224,19 @@
     resize();
 
     // Input
-    const inputStart = () => player.isPressing = true;
+    const inputStart = (e) => {
+        if(e && e.type === 'touchstart') e.preventDefault();
+        player.isPressing = true;
+    };
     const inputEnd = () => player.isPressing = false;
+    
     window.addEventListener('mousedown', inputStart);
     window.addEventListener('mouseup', inputEnd);
-    window.addEventListener('touchstart', (e) => { e.preventDefault(); inputStart(); }, {passive: false});
+    window.addEventListener('touchstart', inputStart, {passive: false});
     window.addEventListener('touchend', inputEnd);
 
     function startGame(imgSrc) {
+        if (gameActive) return; // Захист від подвійного кліку
         playerImg.src = imgSrc;
         document.getElementById('start-screen').classList.add('hidden');
         initGame();
@@ -277,10 +283,8 @@
         bgOffset -= gameSpeed * 0.3;
         if (shake > 0) shake *= 0.9;
         
-        // Покращена фізика (ПОВІЛЬНИЙ ПІДЙОМ)
         if (player.isPressing) {
             player.vy += player.thrust;
-            // Ефекти джетпака
             for(let i=0; i<3; i++) {
                 particles.push({
                     x: player.x + 10, y: player.y + player.h - 10,
@@ -292,18 +296,15 @@
             player.vy += player.gravity;
         }
         
-        // Обмеження швидкості
         player.vy = Math.max(Math.min(player.vy, 10), -8);
-        
         player.y += player.vy;
+        
         if (player.y < 0) { player.y = 0; player.vy = 0; }
         if (player.y + player.h > canvas.height) { player.y = canvas.height - player.h; player.vy = 0; }
 
-        // Trail (Шлейф)
         player.trail.push({x: player.x + player.w/2, y: player.y + player.h/2});
         if (player.trail.length > 15) player.trail.shift();
 
-        // Спавн
         if (frames % 80 === 0) createObstacle();
         if (frames % 60 === 0) createItem();
 
@@ -311,7 +312,6 @@
         if (player.boost > 0) { player.boost--; gameSpeed *= 1.8; }
         if (player.shield > 0) player.shield--;
 
-        // Зіткнення
         obstacles.forEach((obs, i) => {
             obs.x -= gameSpeed;
             obs.phase += 0.1;
@@ -352,20 +352,17 @@
         ctx.save();
         if (shake > 1) ctx.translate(Math.random()*shake - shake/2, Math.random()*shake - shake/2);
 
-        // BACKGROUND
         const bgGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
         bgGrad.addColorStop(0, "#08081a");
         bgGrad.addColorStop(1, "#1a0033");
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        // GRID (Parallax)
         ctx.strokeStyle = "rgba(0, 243, 255, 0.08)";
         for (let x = bgOffset % 120; x < canvas.width; x += 120) {
             ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
         }
 
-        // ШЛЕЙФ
         if (player.trail.length > 2) {
             ctx.beginPath();
             ctx.strokeStyle = player.boost > 0 ? '#00ff00' : 'rgba(0, 243, 255, 0.4)';
@@ -376,7 +373,6 @@
             ctx.stroke();
         }
 
-        // ПАРТИКЛИ
         particles.forEach(p => {
             ctx.fillStyle = p.color;
             ctx.globalAlpha = p.life;
@@ -385,21 +381,15 @@
         });
         ctx.globalAlpha = 1; ctx.shadowBlur = 0;
 
-        // ПЕРЕШКОДИ (ZAPPERS)
         obstacles.forEach(obs => {
             const glow = Math.abs(Math.sin(obs.phase)) * 20 + 10;
             ctx.shadowBlur = glow; ctx.shadowColor = varColor('--neon-purple');
-            
             const g = ctx.createLinearGradient(obs.x, obs.y, obs.x + obs.w, obs.y + obs.h);
             g.addColorStop(0, '#bc13fe'); g.addColorStop(0.5, '#fff'); g.addColorStop(1, '#bc13fe');
             ctx.fillStyle = g;
-            
-            // Малюємо "електричний" запер
             ctx.beginPath();
             ctx.roundRect(obs.x, obs.y, obs.w, obs.h, 15);
             ctx.fill();
-            
-            // Блискавка всередині
             ctx.strokeStyle = "white"; ctx.lineWidth = 2;
             ctx.beginPath();
             ctx.moveTo(obs.x + obs.w/2, obs.y + 5);
@@ -409,28 +399,23 @@
             ctx.stroke();
         });
 
-        // ПРЕДМЕТИ
         collectibles.forEach(item => {
             let col = '#ffd700';
             if (item.type === 'shield') col = '#00f3ff';
             if (item.type === 'boost') col = '#00ff00';
-            
             ctx.shadowBlur = 20; ctx.shadowColor = col;
             ctx.fillStyle = col;
             ctx.beginPath(); ctx.arc(item.x, item.y, item.r, 0, Math.PI*2); ctx.fill();
-            
             ctx.fillStyle = "white"; ctx.font = "bold 14px Arial";
             ctx.textAlign = "center";
             const icon = item.type === 'coin' ? '₿' : (item.type === 'shield' ? '🛡️' : '⚡');
             ctx.fillText(icon, item.x, item.y + 5);
         });
 
-        // ГРАВЕЦЬ
         ctx.save();
         ctx.translate(player.x + player.w/2, player.y + player.h/2);
         ctx.rotate(player.vy * 0.03);
         
-        // Щит
         if (player.shield > 0) {
             ctx.beginPath();
             ctx.arc(0, 0, player.w * 0.7, 0, Math.PI*2);
@@ -439,14 +424,10 @@
             ctx.fillStyle = "rgba(0, 243, 255, 0.1)"; ctx.fill();
         }
 
-        // Тінь персонажа (Glow)
         ctx.shadowBlur = 25; ctx.shadowColor = player.boost > 0 ? '#00ff00' : varColor('--neon-blue');
-        
-        // Малюємо персонажа круглим
         ctx.beginPath(); ctx.arc(0, 0, player.w/2, 0, Math.PI*2); ctx.clip();
         ctx.drawImage(playerImg, -player.w/2, -player.h/2, player.w, player.h);
         ctx.restore();
-
         ctx.restore();
     }
 
@@ -474,7 +455,6 @@
         requestAnimationFrame(gameLoop);
     }
 
-    // Поліфіл roundRect
     if (!CanvasRenderingContext2D.prototype.roundRect) {
         CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
             this.beginPath(); this.moveTo(x + r, y);
