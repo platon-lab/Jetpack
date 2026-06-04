@@ -87,17 +87,52 @@
             text-align: center;
         }
 
+        /* Контейнер вибору персонажів зі стрілками */
+        .selector-wrapper {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 360px;
+        }
+
+        /* Кнопки прокрутки вгору/вниз */
+        .scroll-btn {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            color: var(--neon-blue);
+            font-size: 24px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            z-index: 12;
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+            margin: 5px 0;
+        }
+
+        .scroll-btn:active {
+            transform: scale(0.9);
+            background: rgba(0, 243, 255, 0.2);
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 15px var(--neon-blue);
+        }
+
         .char-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 10px;
             padding: 10px;
-            max-width: 100%;
-            max-height: 70vh;
-            overflow-y: auto;
-            scrollbar-width: none;
+            width: 100%;
+            max-height: 45vh;
+            overflow-y: hidden; /* Приховано дефолтний скрол для роботи стрілок */
+            scroll-behavior: smooth;
         }
-        .char-grid::-webkit-scrollbar { display: none; }
 
         .char-card {
             background: var(--glass);
@@ -158,88 +193,97 @@
 
     <div id="start-screen" class="overlay">
         <h1>Jetpack</h1>
-        <div class="char-grid">
-            <div class="char-card" onclick="startGame('Tito.png')" ontouchstart="startGame('Tito.png')">
-                <img src="Tito.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/8B4513/fff?text=Tito'">
-                <div class="char-name">Tito</div>
+        
+        <div class="selector-wrapper">
+            <!-- Кнопка Вгору -->
+            <button class="scroll-btn" onclick="scrollGrid('up')" ontouchstart="scrollGrid('up')">▲</button>
+            
+            <div class="char-grid" id="charGrid">
+                <div class="char-card" onclick="startGame('Tito.png')" ontouchstart="startGame('Tito.png')">
+                    <img src="Tito.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/8B4513/fff?text=Tito'">
+                    <div class="char-name">Tito</div>
+                </div>
+                <div class="char-card" onclick="startGame('Smartik.png')" ontouchstart="startGame('Smartik.png')">
+                    <img src="Smartik.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/FFD700/000?text=S'">
+                    <div class="char-name">Smartik</div>
+                </div>
+                <div class="char-card" onclick="startGame('Junior.png')" ontouchstart="startGame('Junior.png')">
+                    <img src="Junior.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/808080/fff?text=J'">
+                    <div class="char-name">Junior</div>
+                </div>
+                <div class="char-card" onclick="startGame('Fil.png')" ontouchstart="startGame('Fil.png')">
+                    <img src="Fil.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/222/fff?text=F'">
+                    <div class="char-name">Fil</div>
+                </div>
+                <div class="char-card" onclick="startGame('Milka.png')" ontouchstart="startGame('Milka.png')">
+                    <img src="Milka.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/eee/000?text=M'">
+                    <div class="char-name">Milka</div>
+                </div>
+                <div class="char-card" onclick="startGame('Bark.png')" ontouchstart="startGame('Bark.png')">
+                    <img src="Bark.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/eee/000?text=B'">
+                    <div class="char-name">Bark</div>
+                </div>
+                <!-- Нові 14 Героїв -->
+                <div class="char-card" onclick="startGame('Persik.png')" ontouchstart="startGame('Persik.png')">
+                    <img src="Persik.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/ffa500/fff?text=P'">
+                    <div class="char-name">Persik</div>
+                </div>
+                <div class="char-card" onclick="startGame('Spike.png')" ontouchstart="startGame('Spike.png')">
+                    <img src="Spike.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/555/fff?text=S'">
+                    <div class="char-name">Spike</div>
+                </div>
+                <div class="char-card" onclick="startGame('Alyonka.png')" ontouchstart="startGame('Alyonka.png')">
+                    <img src="Alyonka.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/ffc0cb/000?text=A'">
+                    <div class="char-name">Alyonka</div>
+                </div>
+                <div class="char-card" onclick="startGame('Lilu.png')" ontouchstart="startGame('Lilu.png')">
+                    <img src="Lilu.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/da70d6/fff?text=L'">
+                    <div class="char-name">Lilu</div>
+                </div>
+                <div class="char-card" onclick="startGame('Manya.png')" ontouchstart="startGame('Manya.png')">
+                    <img src="Manya.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/20b2aa/fff?text=M'">
+                    <div class="char-name">Manya</div>
+                </div>
+                <div class="char-card" onclick="startGame('Liza.png')" ontouchstart="startGame('Liza.png')">
+                    <img src="Liza.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/ff69b4/fff?text=L'">
+                    <div class="char-name">Liza</div>
+                </div>
+                <div class="char-card" onclick="startGame('Grivna.png')" ontouchstart="startGame('Grivna.png')">
+                    <img src="Grivna.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/32cd32/fff?text=G'">
+                    <div class="char-name">Grivna</div>
+                </div>
+                <div class="char-card" onclick="startGame('Ben.png')" ontouchstart="startGame('Ben.png')">
+                    <img src="Ben.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/8b4513/fff?text=B'">
+                    <div class="char-name">Ben</div>
+                </div>
+                <div class="char-card" onclick="startGame('Goldi.png')" ontouchstart="startGame('Goldi.png')">
+                    <img src="Goldi.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/ffd700/000?text=G'">
+                    <div class="char-name">Goldi</div>
+                </div>
+                <div class="char-card" onclick="startGame('Raf.png')" ontouchstart="startGame('Raf.png')">
+                    <img src="Raf.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/4682b4/fff?text=R'">
+                    <div class="char-name">Raf</div>
+                </div>
+                <div class="char-card" onclick="startGame('Veles.png')" ontouchstart="startGame('Veles.png')">
+                    <img src="Veles.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/4b0082/fff?text=V'">
+                    <div class="char-name">Veles</div>
+                </div>
+                <div class="char-card" onclick="startGame('Masha.png')" ontouchstart="startGame('Masha.png')">
+                    <img src="Masha.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/ff1493/fff?text=M'">
+                    <div class="char-name">Masha</div>
+                </div>
+                <div class="char-card" onclick="startGame('Brilliantik.png')" ontouchstart="startGame('Brilliantik.png')">
+                    <img src="Brilliantik.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/e0ffff/000?text=B'">
+                    <div class="char-name">Brilliantik</div>
+                </div>
+                <div class="char-card" onclick="startGame('Richik.png')" ontouchstart="startGame('Richik.png')">
+                    <img src="Richik.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/cd7f32/fff?text=R'">
+                    <div class="char-name">Richik</div>
+                </div>
             </div>
-            <div class="char-card" onclick="startGame('Smartik.png')" ontouchstart="startGame('Smartik.png')">
-                <img src="Smartik.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/FFD700/000?text=S'">
-                <div class="char-name">Smartik</div>
-            </div>
-            <div class="char-card" onclick="startGame('Junior.png')" ontouchstart="startGame('Junior.png')">
-                <img src="Junior.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/808080/fff?text=J'">
-                <div class="char-name">Junior</div>
-            </div>
-            <div class="char-card" onclick="startGame('Fil.png')" ontouchstart="startGame('Fil.png')">
-                <img src="Fil.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/222/fff?text=F'">
-                <div class="char-name">Fil</div>
-            </div>
-            <div class="char-card" onclick="startGame('Milka.png')" ontouchstart="startGame('Milka.png')">
-                <img src="Milka.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/eee/000?text=M'">
-                <div class="char-name">Milka</div>
-            </div>
-            <div class="char-card" onclick="startGame('Bark.png')" ontouchstart="startGame('Bark.png')">
-                <img src="Bark.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/eee/000?text=B'">
-                <div class="char-name">Bark</div>
-            </div>
-            <!-- Нові 14 Героїв -->
-            <div class="char-card" onclick="startGame('Persik.png')" ontouchstart="startGame('Persik.png')">
-                <img src="Persik.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/ffa500/fff?text=P'">
-                <div class="char-name">Persik</div>
-            </div>
-            <div class="char-card" onclick="startGame('Spike.png')" ontouchstart="startGame('Spike.png')">
-                <img src="Spike.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/555/fff?text=S'">
-                <div class="char-name">Spike</div>
-            </div>
-            <div class="char-card" onclick="startGame('Alyonka.png')" ontouchstart="startGame('Alyonka.png')">
-                <img src="Alyonka.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/ffc0cb/000?text=A'">
-                <div class="char-name">Alyonka</div>
-            </div>
-            <div class="char-card" onclick="startGame('Lilu.png')" ontouchstart="startGame('Lilu.png')">
-                <img src="Lilu.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/da70d6/fff?text=L'">
-                <div class="char-name">Lilu</div>
-            </div>
-            <div class="char-card" onclick="startGame('Manya.png')" ontouchstart="startGame('Manya.png')">
-                <img src="Manya.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/20b2aa/fff?text=M'">
-                <div class="char-name">Manya</div>
-            </div>
-            <div class="char-card" onclick="startGame('Liza.png')" ontouchstart="startGame('Liza.png')">
-                <img src="Liza.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/ff69b4/fff?text=L'">
-                <div class="char-name">Liza</div>
-            </div>
-            <div class="char-card" onclick="startGame('Grivna.png')" ontouchstart="startGame('Grivna.png')">
-                <img src="Grivna.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/32cd32/fff?text=G'">
-                <div class="char-name">Grivna</div>
-            </div>
-            <div class="char-card" onclick="startGame('Ben.png')" ontouchstart="startGame('Ben.png')">
-                <img src="Ben.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/8b4513/fff?text=B'">
-                <div class="char-name">Ben</div>
-            </div>
-            <div class="char-card" onclick="startGame('Goldi.png')" ontouchstart="startGame('Goldi.png')">
-                <img src="Goldi.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/ffd700/000?text=G'">
-                <div class="char-name">Goldi</div>
-            </div>
-            <div class="char-card" onclick="startGame('Raf.png')" ontouchstart="startGame('Raf.png')">
-                <img src="Raf.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/4682b4/fff?text=R'">
-                <div class="char-name">Raf</div>
-            </div>
-            <div class="char-card" onclick="startGame('Veles.png')" ontouchstart="startGame('Veles.png')">
-                <img src="Veles.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/4b0082/fff?text=V'">
-                <div class="char-name">Veles</div>
-            </div>
-            <div class="char-card" onclick="startGame('Masha.png')" ontouchstart="startGame('Masha.png')">
-                <img src="Masha.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/ff1493/fff?text=M'">
-                <div class="char-name">Masha</div>
-            </div>
-            <div class="char-card" onclick="startGame('Brilliantik.png')" ontouchstart="startGame('Brilliantik.png')">
-                <img src="Brilliantik.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/e0ffff/000?text=B'">
-                <div class="char-name">Brilliantik</div>
-            </div>
-            <div class="char-card" onclick="startGame('Richik.png')" ontouchstart="startGame('Richik.png')">
-                <img src="Richik.png" class="char-img" onerror="this.src='https://via.placeholder.com/100/cd7f32/fff?text=R'">
-                <div class="char-name">Richik</div>
-            </div>
+
+            <!-- Кнопка Вниз -->
+            <button class="scroll-btn" onclick="scrollGrid('down')" ontouchstart="scrollGrid('down')">▼</button>
         </div>
     </div>
 
@@ -258,6 +302,7 @@
     const scoreEl = document.getElementById('current-score');
     const bestEl = document.getElementById('best-score');
     const finalScoreEl = document.getElementById('final-score');
+    const charGrid = document.getElementById('charGrid');
 
     let gameActive = false;
     let score = 0;
@@ -285,6 +330,16 @@
     let collectibles = [];
     let particles = [];
 
+    // Функція для прокрутки стрілками вгору/вниз
+    function scrollGrid(direction) {
+        const scrollAmount = 90; // Крок прокрутки
+        if (direction === 'up') {
+            charGrid.scrollTop -= scrollAmount;
+        } else {
+            charGrid.scrollTop += scrollAmount;
+        }
+    }
+
     function resize() {
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
@@ -294,6 +349,8 @@
 
     // Input
     const inputStart = (e) => {
+        // Запобігаємо збиванню кліків на кнопках вибору та стрілках
+        if (e.target.closest('#start-screen') || e.target.closest('#death-screen')) return;
         if(e && e.type === 'touchstart') e.preventDefault();
         player.isPressing = true;
     };
